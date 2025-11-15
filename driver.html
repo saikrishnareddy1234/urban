@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Apply - Driver Job</title>
+<style>
+    body {
+      font-family: Arial, sans-serif;
+      background-image: url('ola.jpeg'); 
+      background-size: cover;       
+      background-repeat: no-repeat;
+      background-position: center;
+      background-attachment: fixed; 
+      margin: 0;
+      padding: 0;
+    }
+    .form-container {
+      max-width: 400px;
+      margin: 50px auto;
+      background:rgb(221, 255, 0);
+      padding: 40px;
+      border-radius: 45px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    .form-heading {
+      text-align: center;
+      color: #007BFF;
+      margin-bottom: 20px;
+    }
+    form div {
+      margin-bottom: 15px;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 8px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+    button {
+      background-color: #007BFF;
+      color: white;
+      font-size: 16px;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    .job-list {
+      margin-top: 30px;
+      background-color:#eef5ff;
+      padding: 15px;
+      border-radius: 8px;
+    }
+    .job-list h3 {
+      margin-top: 0;
+      color: #007BFF;
+    }
+    .job-list ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+  </style>
+</head>
+<body>
+  
+  <!-- Wrap heading + form inside container -->
+  <div class="form-container">
+    <h2 class="form-heading">Ola Driver Job Application</h2>
+
+    <form id="driverForm">
+
+      <div>
+        <label>Full Name:</label>
+        <input type="text" name="name" required>
+      </div>
+
+      <div>
+        <label>Phone Number:</label>
+        <input type="tel" name="phone" placeholder="+91XXXXXXXXXX" required>
+      </div>
+
+      <div>
+        <label>Type of Vehicle:</label>
+        <select name="vehicle" required>
+          <option>Auto</option>
+          <option>Taxi</option>
+          <option>Delivery Bike</option>
+        <option>Cab(Ola/Uber/Private)</option>
+        </select>
+      </div>
+
+      <div>
+        <label>License Number:</label>
+        <input type="text" name="license" required>
+      </div>
+
+      <div>
+        <label>Experience (Years):</label>
+        <input type="number" name="experience">
+      </div>
+
+      <div>
+        <label>Expected Daily Wage (₹):</label>
+        <input type="number" name="wage" required>
+      </div>
+
+      <div>
+        <button type="submit">Apply</button>
+      </div>
+
+    </form>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

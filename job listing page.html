@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Urban Breadwinner - Job Listings</title>
+  <style>
+    * { 
+      box-sizing: border-box;
+       margin: 0;
+       padding: 0; 
+      }
+    body { 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-image: url('krishna.jpg'); 
+      background-size: cover;       
+      background-repeat: no-repeat;
+      background-position: center;
+      background-attachment: fixed;
+       color: #22880e;
+       }
+    header {
+       background: #007bff;
+        color: #fff;
+         padding: 20px;
+          text-align: center; 
+          font-size: 1.8rem; 
+          font-weight: bold; 
+          box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+         }
+    .search-bar {
+       margin: 20px auto; 
+       text-align: center; 
+      }
+    .search-bar input, .search-bar select, .search-bar button { 
+      padding: 10px 15px; 
+      margin: 5px; 
+      border-radius: 8px; 
+      border: 1px solid #ccc; 
+      font-size: 1rem; 
+    }
+    .search-bar button { 
+      background: #007bff; 
+      color: #fff; 
+      border: none; 
+      cursor: pointer; 
+      transition: 0.3s; 
+    }
+    .search-bar button:hover { 
+      background: #0056b3; 
+    }
+
+    .job-listings { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+      gap: 20px; 
+      padding: 20px; 
+      max-width: 1200px; 
+      margin: auto; 
+    }
+
+    .job-card { 
+      background: #f0f2e8b3; 
+      padding: 20px; 
+      border-radius: 12px; 
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1); 
+      transition: transform 0.3s, box-shadow 0.3s; 
+      position: relative; 
+      display: flex; flex-direction: column; 
+      justify-content: space-between; 
+    }
+    .job-card:hover { 
+      transform: translateY(-5px); 
+      box-shadow: 0 12px 20px rgba(0,0,0,0.15); 
+    }
+    .job-card h3 { 
+      font-size: 1.2rem; color: #007bff; 
+      margin-bottom: 10px; 
+    }
+    .job-card p { 
+      margin: 5px 0; 
+      font-size: 0.95rem; 
+      color: #555; 
+    }
+
+    .badge { 
+      position: absolute; 
+      top: 15px; 
+      right: 15px; 
+      padding: 5px 10px; 
+      border-radius: 20px; 
+      font-size: 0.8rem; color: #fff; 
+      text-transform: uppercase; 
+    }
+    .dailywage { 
+      background: #28a745; 
+    }
+    .salaried { 
+      background: #17a2b8; 
+    }
+    .gig { 
+      background: #ffc107; 
+      color: #333; 
+    }
+    .selfemployed { 
+      background: #6f42c1; 
+    }
+
+    .apply-btn { 
+      display: inline-block; 
+      margin-top: 15px; 
+      padding: 10px 15px; 
+      background: #007bff; 
+      color: #fff; 
+      border: none; 
+      border-radius: 8px; 
+      text-decoration: none; 
+      font-weight: bold; 
+      text-align: center; 
+      transition: 0.3s; 
+      cursor: pointer; 
+    }
+    .apply-btn:hover { 
+      background: #0056b3; 
+    }
+
+    @media (max-width: 768px) 
+    {
+      .job-listings { 
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); 
+        padding: 15px; 
+      }
+      .search-bar input, .search-bar select, .search-bar button 
+      { 
+        width: 90%; 
+        max-width: 300px; 
+      }
+    }
+        /* Header */
+    header { 
+      background: #007bff; 
+      color: #fff; 
+      padding: 15px 30px; 
+      display: flex; 
+      justify-content: space-between;
+      align-items: center; 
+      font-size: 1.4rem; 
+      font-weight: bold; 
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1); 
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    /* Profile dropdown */
+    .profile-container {
+      position: relative;
+      display: none; /* hidden until login */
+    }
+    .profile-btn {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .profile-btn img {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      background: #fff;
+    }
+    .dropdown {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 50px;
+      background: #fff;
+      color: #333;
+      min-width: 180px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      overflow: hidden;
+    }
+    .dropdown a {
+      display: block;
+      padding: 10px 15px;
+      text-decoration: none;
+      color: #333;
+      font-size: 0.95rem;
+    }
+    .dropdown a:hover {
+      background: #f4f4f4;
+    }
+
+    /* Login/Signup */
+    .auth-buttons button {
+      margin-left: 10px;
+      padding: 8px 15px;
+      border: none;
+      border-radius: 5px;
+      background-color: white;
+      color: #007bff;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .auth-buttons button:hover {
+      background: #f0f0f0;
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div>Urban Breadwinner - Job Listings</div>
+
+  <!-- Login/Signup -->
+  <div class="auth-buttons" id="authButtons">
+    <button onclick="location.href='login.html'">Login</button>
+    <button onclick="location.href='signup.html'">Sign Up</button>
+  </div>
+
+  <!-- Profile -->
+  <div class="profile-container" id="profileContainer">
+    <button class="profile-btn" onclick="toggleDropdown()">
+      <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" alt="Profile">
+      <span id="username"></span>
+    </button>
+    <div class="dropdown" id="profileDropdown">
+      <a href="profile.html">My Profile</a>
+      <a href="edit-profile.html">Edit Profile</a>
+      <a href="#">My Applications</a>
+      <a href="#" onclick="logout()">Logout</a>
+    </div>
+  </div>
+</header>
+
+<div class="search-bar">
+  <input type="text" id="searchInput" placeholder="Search job title...">
+  <select id="jobTypeFilter">
+    <option value="all">All Job Types</option>
+    <option value="dailywage">Daily Wage</option>
+    <option value="salaried">Salaried</option>
+    <option value="selfemployed">Self-Employed</option>
+    <option value="gig">Gig Worker</option>
+  </select>
+  <button onclick="filterJobs()">Search</button>
+</div>
+
+<div class="job-listings" id="jobListings">
+
+  <!-- ===== Salaried Workers ===== -->
+  <div class="job-card" data-type="salaried">
+    <span class="badge salaried">Salaried</span>
+    <h3>Software Engineer</h3>
+    <p><b>Employer:</b> Tech Corp</p>
+    <p><b>Location:</b> Hyderabad</p>
+    <p><b>Salary:</b> ₹50,000/month</p>
+    <a href="Salaried Workers.html" class="apply-btn">Apply Now</a>
+  </div>
+  <div class="job-card" data-type="salaried">
+    <span class="badge salaried">Salaried</span>
+    <h3>Bank Officer / Clerk</h3>
+    <p><b>Employer:</b> XYZ Bank</p>
+    <p><b>Location:</b> Bangalore</p>
+    <p><b>Salary:</b> ₹30,000/month</p>
+    <a href="Salaried Workers.html" class="apply-btn">Apply Now</a>
+  </div>
+  <div class="job-card" data-type="salaried">
+    <span class="badge salaried">Salaried</span>
+    <h3>Teacher / Professor</h3>
+    <p><b>Employer:</b> ABC School</p>
+    <p><b>Location:</b> Chennai</p>
+    <p><b>Salary:</b> ₹28,000/month</p>
+    <a href="Salaried Workers.html" class="apply-btn">Apply Now</a>
+  </div>
+  <div class="job-card" data-type="salaried">
+    <span class="badge salaried">Salaried</span>
+    <h3>Nurse / Doctor</h3>
+    <p><b>Employer:</b> City Hospital</p>
+    <p><b>Location:</b> Mumbai</p>
+    <p><b>Salary:</b> ₹40,000/month</p>
+    <a href="Salaried Workers.html" class="apply-btn">Apply Now</a>
+  </div>
+
+  <!-- ===== Gig Workers ===== -->
+  <div class="job-card" data-type="gig">
+    <span class="badge gig">Gig</span>
+    <h3>Ola / Uber Driver</h3>
+    <p><b>Employer:</b> RideShare Pvt Ltd</p>
+    <p><b>Location:</b> Hyderabad</p>
+    <p><b>Pay:</b> ₹3000/day</p>
+    <a href="Gig Workers.html" class="apply-btn">Apply Now</a>
+  </div>
+  <div class="job-card" data-type="gig">
+    <span class="badge gig">Gig</span>
+    <h3>Swiggy / Zomato Delivery Partner</h3>
+    <p><b>Employer:</b> Food Delivery Services</p>
+    <p><b>Location:</b> Bangalore</p>
+    <p><b>Pay:</b> ₹250/order</p>
+    <a href="Gig Workers.html" class="apply-btn">Apply Now</a>
+  </div>
+  <div class="job-card" data-type="gig">
+    <span class="badge gig">Gig</span>
+    <h3>Freelance Designer / Developer / Writer</h3>
+    <p><b>Employer:</b> Freelance Clients</p>
+    <p><b>Location:</b> Remote</p>
+    <p><b>Pay:</b> Variable</p>
+    <a href="Gig Workers.html" class="apply-btn">Apply Now</a>
+  </div>
+  <div class="job-card" data-type="gig">
+    <span class="badge gig">Gig</span>
+    <h3>Urban Vendors / Task-Based Work</h3>
+    <p><b>Employer:</b> Local Clients</p>
+    <p><b>Location:</b> Various Cities</p>
+    <p><b>Pay:</b> Per Task</p>
+    <a href="Gig Workers.html" class="apply-btn">Apply Now</a>
+  </div>
+
+  <!-- ===== Self-Employed ===== -->
+  <div class="job-card" data-type="selfemployed">
+    <span class="badge selfemployed">Self-Employed</span>
+    <h3>Shop Owner / Store Owner</h3>
+    <p><b>Employer:</b> Self</p>
+    <p><b>Location:</b> Mumbai</p>
+    <p><b>Income:</b> Variable</p>
+    <a href="Self-Employed.html" class="apply-btn">Register</a>
+  </div>
+  <div class="job-card" data-type="selfemployed">
+    <span class="badge selfemployed">Self-Employed</span>
+    <h3>Small Restaurant / Food Stall Owner</h3>
+    <p><b>Employer:</b> Self</p>
+    <p><b>Location:</b> Delhi</p>
+    <p><b>Income:</b> Variable</p>
+    <a href="Self-Employed.html" class="apply-btn">Register</a>
+  </div>
+  <div class="job-card" data-type="selfemployed">
+    <span class="badge selfemployed">Self-Employed</span>
+    <h3>Freelance Consultant / Technician / Electrician / Plumber</h3>
+    <p><b>Employer:</b> Self</p>
+    <p><b>Location:</b> Chennai</p>
+    <p><b>Income:</b> Variable</p>
+    <a href="Self-Employed.html" class="apply-btn">Register</a>
+  </div>
+  <div class="job-card" data-type="selfemployed">
+    <span class="badge selfemployed">Self-Employed</span>
+    <h3>Start-up Founder</h3>
+    <p><b>Employer:</b> Self / Startup</p>
+    <p><b>Location:</b> Bengaluru</p>
+    <p><b>Income:</b> Variable</p>
+    <a href="Self-Employed.html" class="apply-btn">Register</a>
+  </div>
+
+  <!-- ===== Daily Wage Workers ===== -->
+  <div class="job-card" data-type="dailywage">
+    <span class="badge dailywage">Daily Wage</span>
+    <h3>Construction Laborer (Mason / Helper / Painter)</h3>
+    <p><b>Employer:</b> ABC Constructions</p>
+    <p><b>Location:</b> Hyderabad</p>
+    <p><b>Pay:</b> ₹800/day</p>
+    <a href="Daily Wage Workers.html" class="apply-btn">Apply Now</a>
+  </div>
+  <div class="job-card" data-type="dailywage">
+    <span class="badge dailywage">Daily Wage</span>
+    <h3>Factory Helper / Loader / Packer</h3>
+    <p><b>Employer:</b> XYZ Factory</p>
+    <p><b>Location:</b> Pune</p>
+    <p><b>Pay:</b> ₹600/day</p>
+    <a href="Daily Wage Workers.html" class="apply-btn">Apply Now</a>
+  </div>
+  <div class="job-card" data-type="dailywage">
+    <span class="badge dailywage">Daily Wage</span>
+    <h3>Housekeeping Staff / Cleaner / Sweeper</h3>
+    <p><b>Employer:</b> Residential / Hotel</p>
+    <p><b>Location:</b> Mumbai</p>
+    <p><b>Pay:</b> ₹500/day</p>
+    <a href="Daily Wage Workers.html" class="apply-btn">Apply Now</a>
+  </div>
+  <div class="job-card" data-type="dailywage">
+    <span class="badge dailywage">Daily Wage</span>
+    <h3>Security Guard / Delivery Helper</h3>
+    <p><b>Employer:</b> Security / Delivery Services</p>
+    <p><b>Location:</b> Delhi / Bangalore</p>
+    <p><b>Pay:</b> ₹600-700/day</p>
+    <a href="Daily Wage Workers.html" class="apply-btn">Apply Now</a>
+  </div>
+
+</div>
+
+<script>
+    // Simulate login status (replace with backend session check)
+  const loggedIn = true; // set to false if not logged in
+  const userName = "Sai";
+
+  window.onload = function() {
+    if (loggedIn) {
+      document.getElementById("authButtons").style.display = "none";
+      document.getElementById("profileContainer").style.display = "block";
+      document.getElementById("username").innerText = userName;
+    } else {
+      document.getElementById("authButtons").style.display = "block";
+      document.getElementById("profileContainer").style.display = "none";
+    }
+  }
+
+  function toggleDropdown() {
+    const dropdown = document.getElementById("profileDropdown");
+    dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+  }
+
+  function logout() {
+    alert("Logging out...");
+    // TODO: connect to backend logout logic
+    location.href = "homepage.html";
+  }
+function filterJobs() {
+  let searchValue = document.getElementById('searchInput').value.toLowerCase();
+  let filterValue = document.getElementById('jobTypeFilter').value;
+  let jobs = document.querySelectorAll('.job-card');
+
+  jobs.forEach(job => {
+    let title = job.querySelector('h3').innerText.toLowerCase();
+    let type = job.getAttribute('data-type');
+
+    if ((title.includes(searchValue) || searchValue === '') &&
+        (filterValue === 'all' || filterValue === type)) {
+      job.style.display = 'flex';
+    } else {
+      job.style.display = 'none';
+    }
+  });
+}
+</script>
+</body>
+</html>

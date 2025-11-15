@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard - Urban Breadwinner</title>
+  <style>
+    /* Reset + font */
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #f3f6fa;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: #4c7e84;
+      color: #fff;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .navbar h2 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: 1px;
+    }
+
+    .navbar a {
+      background: #fff;
+      color: #4c7e84;
+      padding: 8px 14px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .navbar a:hover {
+      background-color: #2c3e50;
+      color: #fff;
+    }
+
+    /* Page content */
+    .container {
+      flex: 1;
+      padding: 40px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #4c7e84;
+      margin-bottom: 30px;
+      font-size: 26px;
+    }
+
+    /* Table styling */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: #fff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th, td {
+      text-align: center;
+      padding: 14px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background-color: #4c7e84;
+      color: #fff;
+      font-size: 16px;
+      letter-spacing: 0.5px;
+    }
+
+    tr:hover {
+      background-color: #f1f1f1;
+    }
+
+    /* Buttons */
+    button {
+      padding: 8px 12px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      color: white;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    button:first-child {
+      background-color: #2ecc71;
+    }
+
+    button:first-child:hover {
+      background-color: #27ae60;
+    }
+
+    button:last-child {
+      background-color: #e74c3c;
+    }
+
+    button:last-child:hover {
+      background-color: #c0392b;
+    }
+
+    /* Responsive */
+    @media (max-width: 700px) {
+      table, thead, tbody, th, td, tr {
+        display: block;
+      }
+      thead {
+        display: none;
+      }
+      td {
+        text-align: right;
+        padding-left: 50%;
+        position: relative;
+      }
+      td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 15px;
+        width: 45%;
+        font-weight: bold;
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="navbar">
+    <h2>Admin Dashboard</h2>
+    <a href="homepage.html">🏠 Back to Home</a>
+  </div>
+
+  <div class="container">
+    <h2>All Applied Jobs</h2>
+    <table id="adminJobsTable">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Job</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <script>
+    async function loadJobs() {
+      const res = await fetch('http://localhost:5000/api/get-all-jobs');
+      const jobs = await res.json();
+
+      const tbody = document.querySelector('#adminJobsTable tbody');
+      tbody.innerHTML = jobs.map(job => `
+        <tr>
+          <td data-label="Name">${job.name}</td>
+          <td data-label="Job">${job.job}</td>
+          <td data-label="Status">${job.status}</td>
+          <td data-label="Actions">
+            <button onclick="updateStatus('${job._id}', 'Accepted')">✅ Accept</button>
+            <button onclick="updateStatus('${job._id}', 'Rejected')">❌ Reject</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    async function updateStatus(id, status) {
+      await fetch(`http://localhost:5000/api/update-status/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status })
+      });
+      loadJobs();
+    }
+
+    loadJobs();
+  </script>
+</body>
+</html>

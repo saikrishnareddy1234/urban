@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Applied Jobs</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #bbe4b7;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 40px;
+    }
+
+    h2 {
+      color: #cc0000;
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 90%;
+      max-width: 700px;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      padding: 12px 15px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background-color: #cc0000;
+      color: white;
+    }
+
+    tr:hover {
+      background-color: #f9f9f9;
+    }
+
+    .no-jobs {
+      margin-top: 40px;
+      font-size: 18px;
+      color: #333;
+    }
+
+    .status-pending {
+      color: orange;
+      font-weight: bold;
+    }
+
+    .status-accepted {
+      color: green;
+      font-weight: bold;
+    }
+
+    .status-rejected {
+      color: red;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Your Applied Jobs</h2>
+
+  <table id="jobsTable">
+    <thead>
+      <tr>
+        <th>Job Title</th>
+        <th>Applicant Name</th>
+        <th>Applied On</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody id="jobsList"></tbody>
+  </table>
+
+  <p id="noJobs" class="no-jobs" style="display: none;">You haven’t applied for any jobs yet.</p>
+
+  <script>
+    async function loadAppliedJobs() {
+      try {
+        const response = await fetch("http://localhost:5000/api/get-all-jobs");
+        const jobs = await response.json();
+        const tbody = document.getElementById('jobsList');
+        const noJobsMsg = document.getElementById('noJobs');
+        const jobsTable = document.getElementById('jobsTable');
+
+        if (jobs.length === 0) {
+          jobsTable.style.display = 'none';
+          noJobsMsg.style.display = 'block';
+          return;
+        }
+
+        jobs.forEach(job => {
+          // Determine job title based on type
+          const jobTitle =
+            job.job || job.title || job.gig || job.workType || "Not specified";
+
+          // Determine job status with fallback
+          const status = job.status || "Pending";
+          const statusClass =
+            status.toLowerCase() === "accepted"
+              ? "status-accepted"
+              : status.toLowerCase() === "rejected"
+              ? "status-rejected"
+              : "status-pending";
+
+          // Format applied date
+          const appliedDate = job.appliedAt
+            ? new Date(job.appliedAt).toLocaleDateString()
+            : "Not available";
+
+          const row = document.createElement("tr");
+          row.innerHTML = `
+            <td>${jobTitle}</td>
+            <td>${job.name || "Unknown"}</td>
+            <td>${appliedDate}</td>
+            <td class="${statusClass}">${status}</td>
+          `;
+          tbody.appendChild(row);
+        });
+      } catch (error) {
+        console.error("Error loading applied jobs:", error);
+        alert("Unable to fetch applied jobs. Please try again later.");
+      }
+    }
+
+    loadAppliedJobs();
+  </script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Select Job</title>
+  <style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+background-image: url('images2.jpeg'); 
+      background-size: cover;       
+      background-repeat: no-repeat;
+      background-position: center;
+      background-attachment: fixed;
+  color: #333;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.container {
+  background: rgb(255, 200, 0);
+  padding: 40px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  max-width: 400px;
+  width: 100%;
+}
+.container h1 {
+  font-size: 24px;
+  margin-bottom: 30px;
+  color: #222;
+}
+.two-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.btn {
+  background: #007bff;
+  color: white;
+  padding: 14px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+.btn:hover {
+  background: #0056b3;
+  transform: translateY(-2px);
+}
+.btn.secondary {
+  background: #28a745;
+}
+
+.btn.secondary:hover {
+  background: #1e7e34;
+}
+  </style>
+</head>
+<body>
+  <div class="container center">
+    <h1>Select Job Type</h1>
+    <div class="two-buttons">
+      <button class="btn" onclick="location.href='Daily Wage Workers.html'">Daily Wage Workers</button>
+      <button class="btn secondary" onclick="location.href='Salaried Workers.html'">Salaried Workers</button>
+      <button class="btn" onclick="location.href='Self-Employed.html'">Self-Employed Workers</button>
+      <button class="btn secondary" onclick="location.href='Gig Workers.html'">Gig Workers</button>
+    </div>
+  </div>
+</body>
+</html>

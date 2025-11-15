@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Urban Bread Winner</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Background Video */
+    #bg-video {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+
+    /* Navbar Styles */
+    .navbar {
+      width: 100%;
+      background-color: #4c7e84e1;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .navbar h2 {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 15px;
+    }
+
+    .nav-buttons a {
+      text-decoration: none;
+      background-color: #ffffff;
+      color: #4c7e84;
+      padding: 8px 16px;
+      border-radius: 5px;
+      border: 2px solid #ffffff;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .nav-buttons a:hover {
+      background-color: #2c3e50;
+      color: #ffffff;
+      border: 2px solid #2c3e50;
+    }
+
+    .main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding-top: 120px;
+      font-size: 22px;
+      font-family: 'Times New Roman', Times, serif;
+    }
+
+    h1 {
+      font-size: 3em;
+      color: #ffffff;
+      margin-bottom: 40px;
+      text-shadow: 2px 2px 6px black;
+    }
+
+    @media screen and (max-width: 600px) {
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-buttons {
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+        margin-top: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Video -->
+  <video autoplay loop muted playsinline id="bg-video">
+    <source src="216761.mp4" type="video/mp4">
+  </video>
+
+  <div class="navbar">
+    <h2>Welcome To Home Page</h2>
+    <div class="nav-buttons">
+      <a href="applied.html">Applied Jobs</a>
+      <a href="signup.html">Sign Up</a>
+      <a href="login.html">Login</a>
+    </div>
+  </div>
+
+  <div class="main-content">
+    <h1>Urban Bread Winner</h1>
+  </div>
+</body>
+</html>
